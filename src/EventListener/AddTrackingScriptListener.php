@@ -68,8 +68,10 @@ final class AddTrackingScriptListener
         }
 
         $content = $response->getContent();
-        if (!\is_string($content) || str_contains($content, self::SCRIPT_SRC)) {
-            return; // already added by hand (e.g. in the layout's custom head tags)
+        // already added by hand (e.g. in the layout's custom head tags)? Only a real <script src> counts — a page that
+        // merely mentions the URL as text (e.g. a privacy policy or a how-to) must still be tracked.
+        if (!\is_string($content) || 1 === preg_match('#<script\b[^>]*\bsrc=["\']'.preg_quote(self::SCRIPT_SRC, '#').'#i', $content)) {
+            return;
         }
         $tag = $this->tag($websiteId, (bool) $root->trackdVitals, (bool) $root->trackdHeatmap);
         $pos = stripos($content, '</head>');

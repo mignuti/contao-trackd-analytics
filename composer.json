@@ -1,6 +1,6 @@
 {
   "name": "mignuti/contao-trackd-analytics",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "contao-bundle",
   "description": "trackd.one for Contao - cookieless, privacy-friendly analytics. Adds the trackd.one script to every page of a website root, configured in the site structure.",
   "keywords": ["contao", "analytics", "statistics", "privacy", "GDPR", "cookieless"],
