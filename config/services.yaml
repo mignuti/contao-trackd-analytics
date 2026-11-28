@@ -1,0 +1,8 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  Mignuti\ContaoTrackd\EventListener\AddTrackingScriptListener:
+    arguments:
+      $tokenChecker: '@contao.security.token_checker'
